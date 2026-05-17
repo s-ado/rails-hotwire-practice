@@ -8,3 +8,7 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+.turbo-progress-bar {
+  background-color: #6366f1;
+  height: 3px;
+}

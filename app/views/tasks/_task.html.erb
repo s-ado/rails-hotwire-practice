@@ -1,27 +1,14 @@
-<div id="<%= dom_id task %>">
-  <div>
-    <strong>Title:</strong>
-    <%= task.title %>
-  </div>
+<%= turbo_frame_tag "task_#{task.id}_stats", src: stats_task_path(task), loading: :lazy do %>
+  <span>...読み込み中</span>
+<% end %>
 
-  <div>
-    <strong>Description:</strong>
-    <%= task.description %>
+<%= turbo_frame_tag dom_id(task) do %>
+  <div class="task-row">
+    <h3><%= task.title %></h3>
+    <p>ステータス: <%= task.status %> / 優先度: <%= task.priority %></p>
+    <p>期限: <%= task.due_on %></p>
+    <%= link_to "Show", task %>
+    <%= link_to "Edit", edit_task_path(task) %>
+    <%= button_to "Destroy", task, method: :delete %>
   </div>
-
-  <div>
-    <strong>Status:</strong>
-    <%= task.status %>
-  </div>
-
-  <div>
-    <strong>Priority:</strong>
-    <%= task.priority %>
-  </div>
-
-  <div>
-    <strong>Due on:</strong>
-    <%= task.due_on %>
-  </div>
-
-</div>
+<% end %>
