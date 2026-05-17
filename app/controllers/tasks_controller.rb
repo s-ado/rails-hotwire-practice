@@ -42,24 +42,30 @@ class TasksController < ApplicationController
 
   # PATCH/PUT /tasks/1 or /tasks/1.json
   def update
+    @task = Task.find(params[:id])
+
     respond_to do |format|
       if @task.update(task_params)
-        format.html { redirect_to @task, notice: "Task was successfully updated.", status: :see_other }
-        format.json { render :show, status: :ok, location: @task }
+        format.turbo_stream { render turbo_stream: turbo_stream.replace(@task) }
+        format.html { redirect_to @task }
       else
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.replace(@task, partial: "form", locals: { task: @task }),
+                status: :unprocessable_entity
+        end
         format.html { render :edit, status: :unprocessable_entity }
-        format.json { render json: @task.errors, status: :unprocessable_entity }
       end
     end
   end
 
   # DELETE /tasks/1 or /tasks/1.json
   def destroy
+    @task = Task.find(params[:id])
     @task.destroy!
 
     respond_to do |format|
-      format.html { redirect_to tasks_path, notice: "Task was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
+      format.turbo_stream { render turbo_stream: turbo_stream.remove(@task) }
+      format.html { redirect_to tasks_path }
     end
   end
 
