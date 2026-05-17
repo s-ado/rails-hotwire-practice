@@ -1,4 +1,8 @@
 Rails.application.routes.draw do
-  resources :tasks
   root "tasks#index"
+  resources :tasks do
+    member do
+      get :stats
+    end
+  end
 end

@@ -25,11 +25,17 @@ class TasksController < ApplicationController
 
     respond_to do |format|
       if @task.save
-        format.html { redirect_to @task, notice: "Task was successfully created." }
-        format.json { render :show, status: :created, location: @task }
+        format.turbo_stream
+        format.html { redirect_to tasks_path, notice: "作成しました" }
       else
-        format.html { render :new, status: :unprocessable_entity }
-        format.json { render json: @task.errors, status: :unprocessable_entity }
+        format.turbo_stream do
+          render turbo_stream: turbo_stream.replace(
+            "new_task_form",
+            partial: "form",
+            locals: { task: @task }
+          ), status: :unprocessable_entity
+        end
+        format.html { render :index, status: :unprocessable_entity }
       end
     end
   end
@@ -55,6 +61,11 @@ class TasksController < ApplicationController
       format.html { redirect_to tasks_path, notice: "Task was successfully destroyed.", status: :see_other }
       format.json { head :no_content }
     end
+  end
+
+  def stats
+    @task = Task.find(params[:id])
+    render layout: false
   end
 
   private

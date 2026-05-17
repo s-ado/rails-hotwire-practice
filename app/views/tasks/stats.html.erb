@@ -1,0 +1,3 @@
+<%= turbo_frame_tag "task_#{@task.id}_stats" do %>
+  <span>コメント: <%= @task.comments.count rescue 0 %></span>
+<% end %>
